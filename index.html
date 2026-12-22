@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automata Studio</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="top">
+  <button class="ic" data-menu="mMain" title="Menu" data-i="menu"></button>
+  <input id="projName" type="text" title="Tên dự án" aria-label="Tên dự án" spellcheck="false">
+  <button class="ic" id="bUndo" title="Hoàn tác (Ctrl+Z)" data-i="undo"></button>
+  <button class="ic" id="bRedo" title="Làm lại (Ctrl+Y)" data-i="redo"></button>
+  <div class="seg" id="viewSeg" role="group" aria-label="Khung nhìn">
+    <button data-view="2d" title="Thiết kế 2D (3 để đổi)">2D</button><button data-view="3d" title="Xem 3D, nhân nhiều lát (3 để đổi)">3D</button>
+  </div>
+  <span id="liveChip" hidden></span>
+  <span class="grow"></span>
+  <button id="status" title="Mở phần kiểm tra"></button>
+  <button class="primary" data-menu="mExport">Xuất</button>
+  <button class="ic" id="bSide" title="Ẩn / hiện bảng bên phải" data-i="side"></button>
+
+  <div class="menu" id="mMain" hidden>
+    <button id="bPrj" data-i="folder" hidden>Dự án của tôi…</button>
+    <button id="bTpl" data-i="grid">Tạo mới từ mẫu…</button>
+    <button id="bOpen" data-i="open">Mở file dự án<kbd>Ctrl O</kbd></button>
+    <button id="bSave" data-i="save">Tải file dự án về<kbd>Ctrl S</kbd></button>
+    <button id="bImportMG" data-i="import">Nhập file MotionGen…</button>
+    <hr>
+    <button id="bSettings" data-i="gearset">Cài đặt vật liệu, máy cắt…</button>
+    <button id="bHelp" data-i="help">Hướng dẫn và phím tắt<kbd>?</kbd></button>
+  </div>
+  <div class="menu right" id="mExport" hidden>
+    <button id="bExport" data-i="cut"><span>Xếp miếng và xuất SVG…<small>kéo tay hoặc tự xếp tiết kiệm gỗ, rồi xuất</small></span></button>
+    <button id="bSTL" data-i="cube"><span>STL in 3D<small>gá motor, bạc trục, vỏ, bánh răng…</small></span></button>
+    <button id="bBOM" data-i="table"><span>Bảng vật tư<small>chốt, thanh thép, motor, ốc cần mua</small></span></button>
+    <button id="bCoupon" data-i="coupon"><span>Tấm cắt thử<small>tìm độ hở lỗ hợp với máy và ván</small></span></button>
+    <button id="bVideo" data-i="video"><span>Video một vòng<small>quay khung 2D hoặc 3D đang xem</small></span></button>
+    <button id="bCSV" data-i="table"><span>Bảng số liệu CSV<small>góc, vận tốc theo thời gian</small></span></button>
+  </div>
+  <input type="file" id="fOpen" accept=".json,application/json" hidden>
+  <input type="file" id="fImg" accept="image/png,image/jpeg,image/webp,image/svg+xml,.svg" hidden>
+  <input type="file" id="fMG" accept=".svg,image/svg+xml" hidden>
+</header>
+
+<main>
+  <section id="stage">
+    <canvas id="cv"></canvas>
+    <canvas id="cv3" hidden></canvas>
+    <canvas id="cvm" hidden></canvas>
+    <div id="tools" class="float" role="toolbar" aria-label="Công cụ">
+      <button data-tool="select" title="Chọn và kéo (V)" data-i="cursor">Chọn</button>
+      <button data-tool="link" title="Vẽ khâu (L)" data-i="link">Khâu</button>
+      <button data-tool="gear" title="Bánh răng (B)" data-i="gear">Bánh răng</button>
+      <button data-tool="cam" title="Cam (K)" data-i="cam">Cam</button>
+      <button id="bImg" title="Thêm ảnh PNG/SVG, gắn vào khâu đang chọn (I)" data-i="image">Ảnh</button>
+    </div>
+    <div id="cam3" class="float" hidden>
+      <button data-cam="iso">Nghiêng</button><button data-cam="front">Trước</button><button data-cam="side">Bên</button><button data-cam="top">Trên</button>
+    </div>
+    <div id="hint"></div>
+    <div id="ctx" class="float" hidden></div>
+    <div id="corner" class="float">
+      <button class="ic" id="bFit" title="Vừa màn hình (F)" data-i="fit"></button>
+      <button class="ic" id="bMeas" title="Thước đo (D)" data-i="ruler" aria-pressed="false"></button>
+      <button class="ic" data-menu="mView" id="bView" title="Hiển thị gì trên bản vẽ" data-i="eye"></button>
+      <div class="menu up" id="mView" hidden></div>
+    </div>
+    <div id="coords"></div>
+    <div id="toast" role="status"></div>
+  </section>
+  <aside id="side">
+    <nav id="tabs">
+      <button data-tab="props" class="on">Thiết kế</button>
+      <button data-tab="anal">Kiểm tra<span id="nWarn" hidden></span></button>
+    </nav>
+    <div id="pane-props" class="pane on"></div>
+    <div id="pane-anal" class="pane"></div>
+  </aside>
+</main>
+
+<footer id="play">
+  <button class="ic primary" id="bPlay" title="Chạy / dừng (Space)"></button>
+  <input type="range" id="scrub" min="0" max="359" value="0" aria-label="Góc tay quay">
+  <span id="thetaTxt">0°</span>
+  <label title="Tốc độ motor thật">Motor <input type="number" id="rpm" step="0.5" min="0.1" value="6"> vòng/phút</label>
+  <button class="ic" id="bDir" title="Đổi chiều quay motor"></button>
+  <label class="opt" title="Chỉ đổi tốc độ xem trên màn hình">Xem <select id="pbSpeed"><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+</footer>
+
+<div id="dlgTpl" class="modal" hidden><div class="card wide"><header><h2>Bắt đầu từ mẫu</h2><button class="ic" data-close title="Đóng" data-i="x"></button></header><div id="tplGrid"></div></div></div>
+<div id="dlgPrj" class="modal" hidden><div class="card"><header><h2>Dự án của tôi</h2><button class="ic" data-close title="Đóng" data-i="x"></button></header><div id="prjList"></div></div></div>
+<div id="dlgSet" class="modal" hidden><div class="card"><header><h2>Cài đặt</h2><button class="ic" data-close title="Đóng" data-i="x"></button></header><div id="pane-set"></div></div></div>
+<div id="dlgNest" class="modal" hidden><div class="card full"><header><h2>Xếp miếng trước khi xuất</h2><button class="ic" data-close title="Đóng" data-i="x"></button></header>
+  <div class="nest"><div class="nestv"><canvas id="nestCv" tabindex="0" aria-label="Các tấm ván và miếng cắt"></canvas><button class="ic" id="nFit" title="Vừa màn hình" data-i="fit"></button></div>
+  <div class="nestp">
+    <button id="nAuto" class="primary">Xếp tự động</button><div id="nProg" class="small muted" role="status"></div>
+    <div id="nStat" class="metrics"></div><div id="nWarnBox" class="ok"></div>
+    <div id="nSel" hidden><b id="nName"></b><div class="row"><label for="nAng">Góc xoay</label><input id="nAng" type="number" step="any"> °<button id="nRot" title="Xoay 90° (R)">Xoay 90°</button></div></div>
+    <div id="nTip" class="small muted">Kéo miếng để dời. <kbd>R</kbd> xoay 90°, <kbd>Shift R</kbd> xoay 15°, mũi tên dời 1 mm. Thả đè lên miếng khác thì miếng tự dạt sang chỗ trống gần nhất.</div>
+    <h3>Tấm ván</h3>
+    <div class="row"><label for="nW">Khổ rộng × cao</label><input id="nW" type="number"> × <input id="nH" type="number" aria-label="Khổ cao"> mm</div>
+    <div class="row"><label for="nGap">Cách nhau ≥</label><input id="nGap" type="number" min="2" step=".5"> mm</div>
+    <div class="row"><label for="nEdge">Cách lề ≥</label><input id="nEdge" type="number" min="2" step=".5"> mm</div>
+    <div class="row"><label for="nGrain">Chiều thớ ván</label><select id="nGrain"><option value="">Không xét</option><option value="ngang">Ngang</option><option value="doc">Dọc</option></select></div>
+    <div class="small muted">Có chọn chiều thớ thì các nan trục luôn nằm dọc thớ cho khỏi gãy.</div>
+    <button id="nExport">Xuất SVG</button>
+  </div></div></div></div>
+<div id="help" class="modal" hidden>
+  <div class="card">
+    <header><h2>Hướng dẫn nhanh</h2><button class="ic" data-close title="Đóng" data-i="x"></button></header>
+    <ol>
+      <li><b>Vẽ khâu</b>: chọn Khâu, bấm lần lượt từng khớp. Bấm vào khớp có sẵn để nối. Esc để dừng.</li>
+      <li><b>Bấm vào một khớp</b>: thanh nhỏ hiện ra ngay trên khớp để chọn loại <i>Tự do, Đất, Motor</i> hoặc <i>Trượt</i>. Chọn Motor thì khớp tự thành đất.</li>
+      <li><b>Kéo khớp</b> để đổi thiết kế, hoặc gõ số ở bảng bên phải. Thả khớp này lên khớp kia để nối.</li>
+      <li><b>Bấm vào một khâu</b> rồi bấm "Thêm điểm" để xem quỹ đạo của điểm đó. Bảng bên phải đổi khâu thành bánh răng hoặc cam.</li>
+      <li><b>Bộ phận</b> (bảng phải, khi không chọn gì hoặc ở 3D): thêm khung, đế, gá motor, trục lục giác, bạc chêm, hoặc nhân nhiều lát lệch pha. Bộ phận tự theo khi cơ cấu đổi.</li>
+      <li><b>Kiểm tra</b> báo lỗi kẹt, va chạm, lỗ sát mép. <b>Xuất</b> để lấy file cắt laser.</li>
+    </ol>
+    <table class="keys"><tbody>
+      <tr><td><kbd>V</kbd> <kbd>L</kbd> <kbd>B</kbd> <kbd>K</kbd> <kbd>I</kbd></td><td>Chọn, Khâu, Bánh răng, Cam, Ảnh</td></tr>
+      <tr><td><kbd>G</kbd> <kbd>M</kbd> <kbd>S</kbd></td><td>Khớp đang chọn: Đất, Motor, Trượt (bấm lại để bỏ)</td></tr>
+      <tr><td><kbd>T</kbd></td><td>Thêm điểm lên khâu, hoặc bật/tắt quỹ đạo của khớp đang chọn</td></tr>
+      <tr><td><kbd>D</kbd></td><td>Thước đo: bấm cạnh, lỗ, mặt để đo; bấm thêm vật thứ hai để đo khoảng cách. Dùng được cả 2D và 3D</td></tr>
+      <tr><td><kbd>Space</kbd> <kbd>,</kbd> <kbd>.</kbd></td><td>Chạy/dừng, lùi/tiến một bước</td></tr>
+      <tr><td><kbd>3</kbd> <kbd>F</kbd></td><td>Đổi 2D/3D, vừa màn hình</td></tr>
+      <tr><td><kbd>Mũi tên</kbd></td><td>Dời khớp 1 mm (Shift 10 mm, Alt 0,1 mm)</td></tr>
+      <tr><td>Giữ <kbd>Alt</kbd> khi kéo</td><td>Tắt bắt lưới và tắt hút bánh răng</td></tr>
+      <tr><td>Lăn chuột, kéo nền</td><td>Phóng to, di chuyển. Trong 3D: kéo để xoay, chuột phải để di chuyển</td></tr>
+    </tbody></table>
+  </div>
+</div>
+
+<script src="js/model.js"></script>
+<script src="js/solid.js"></script>
+<script src="js/solver.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/render.js"></script>
+<script src="js/layers.js"></script>
+<script src="js/view3d.js"></script>
+<script src="js/shaft.js"></script>
+<script src="js/parts.js"></script>
+<script src="js/rig.js"></script>
+<script src="js/cambox.js"></script>
+<script src="js/io.js"></script>
+<script src="js/nest.js"></script>
+<script src="js/optimize.js"></script>
+<script src="js/measure.js"></script>
+<script src="js/panels.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/live.js"></script>
+<script src="js/app.js"></script>
+<script src="js/nestui.js"></script>
+</body>
+</html>

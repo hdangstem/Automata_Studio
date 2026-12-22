@@ -1,0 +1,31 @@
+{
+ "version": 1,
+ "name": "Hai con lắc lệch pha",
+ "joints": [
+  {"id":"j41liq83fs","name":"A","x":0,"y":0,"ground":true,"slider":null,"trace":false,"cam":null,"body":false,"hw":"M4","hole":null,"env":null,"opt":false,"optR":15},
+  {"id":"j41li5jmzg","name":"C1","x":0,"y":12,"ground":false,"slider":null,"trace":false,"cam":null,"body":false,"hw":"ecc","hole":null,"env":null,"opt":false,"optR":15},
+  {"id":"j41li7l85o","name":"C2","x":0,"y":-12,"ground":false,"slider":null,"trace":false,"cam":null,"body":false,"hw":"ecc","hole":null,"env":null,"opt":false,"optR":15},
+  {"id":"j41ligxfyv","name":"B1","x":-60,"y":30,"ground":true,"slider":null,"trace":false,"cam":null,"body":false,"hw":"M4","hole":null,"env":null,"opt":false,"optR":15},
+  {"id":"j41liv7f6f","name":"B2","x":60,"y":30,"ground":true,"slider":null,"trace":false,"cam":null,"body":false,"hw":"M4","hole":null,"env":null,"opt":false,"optR":15},
+  {"id":"j41liocd87","name":"D1","x":-52.56,"y":-4.2,"ground":false,"slider":null,"trace":true,"cam":null,"body":false,"hw":"M4","hole":null,"env":null,"opt":false,"optR":15},
+  {"id":"j41lid1vma","name":"D2","x":54.495,"y":-4.564,"ground":false,"slider":null,"trace":true,"cam":null,"body":false,"hw":"M4","hole":null,"env":null,"opt":false,"optR":15}
+ ],
+ "links": [
+  {"id":"l41liupvlx","name":"Tay quay kép","joints":["j41liq83fs","j41li5jmzg","j41li7l85o"],"color":null,"width":12,"layer":0,"locked":false,"shape":null,"gear":null,"cam":null},
+  {"id":"l41lizi76i","name":"Thanh 1","joints":["j41li5jmzg","j41liocd87"],"color":null,"width":12,"layer":0,"locked":false,"shape":null,"gear":null,"cam":null},
+  {"id":"l41liabanq","name":"Thanh 2","joints":["j41li7l85o","j41lid1vma"],"color":null,"width":12,"layer":0,"locked":false,"shape":null,"gear":null,"cam":null},
+  {"id":"l41li4vlin","name":"Con lắc 1","joints":["j41ligxfyv","j41liocd87"],"color":null,"width":12,"layer":0,"locked":false,"shape":null,"gear":null,"cam":null},
+  {"id":"l41lixxn6a","name":"Con lắc 2","joints":["j41liv7f6f","j41lid1vma"],"color":null,"width":12,"layer":0,"locked":false,"shape":null,"gear":null,"cam":null}
+ ],
+ "arts": [],
+ "driver": {"link":"l41liupvlx","pivot":"j41liq83fs"},
+ "gearPairs": [],
+ "settings": {"grid":5,"snap":true,"rpm":6,"dir":1,"steps":360,"wall":3,"fitFree":0.3,"fitPress":-0.1,"sheet":3,"module":2,"gearBL":0.1,"bed":[600,900],"colors":"santa","exportArt":true,"showDims":true,"showTraces":true,"showMu":true,"showEnv":false,"showRange":true,"outLink":"l41li4vlin","muJoint":"j41liocd87","speedJoint":"j41liocd87"},
+ "array": {"n":7,"dz":0,"phase":15,"profile":"even","skin":null,"skinMode":"solid","decor":null},
+ "ref": null,
+ "parts": [
+  {"id":"pmm2y1qp2f","type":"motor","p":{"loai":"n20"}},
+  {"id":"pnh1mlq9n6","type":"de","p":{}},
+  {"id":"pny61etczk","type":"khung","p":{}}
+ ]
+}

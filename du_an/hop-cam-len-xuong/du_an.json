@@ -1,0 +1,22 @@
+{
+ "version": 1,
+ "name": "Hộp cam lên xuống",
+ "joints": [],
+ "links": [],
+ "arts": [],
+ "driver": null,
+ "gearPairs": [],
+ "settings": {"grid":5,"snap":true,"rpm":15,"dir":1,"steps":360,"wall":3,"fitFree":0.3,"fitPress":-0.1,"sheet":3,"module":2,"gearBL":0.1,"bed":[600,900],"colors":"santa","exportArt":true,"kerf":0.15,"gap":2,"edge":2,"grain":"","make":"laser","showDims":true,"showTraces":true,"showMu":true,"showEnv":false,"showRange":true,"outLink":null,"muJoint":null,"speedJoint":null},
+ "array": null,
+ "parts": [
+  {"id":"puhcxvlqzv","type":"de","p":{}}
+ ],
+ "rig": {
+  "kind": "cam",
+  "drive": "tay",
+  "box": {"w":170,"d":0,"h":0},
+  "items": [{"id":"cjlyax4la2","x":-42,"h":18,"preset":"dwell","phase":-1,"rb":12,"post":34,"fig":"thong","size":62},{"id":"cjlya55u9u","x":42,"h":18,"preset":"ecc","phase":180,"rb":12,"post":34,"fig":"thong","size":74}]
+ },
+ "ref": null,
+ "nest": {"pos":{"Cam 1#1":[0,196.94,188.64,270],"Cam 1#2":[0,23.93,68.14,90],"Thanh 1: lớp ngoài#1":[0,231.95,230.07,90],"Thanh 1: lớp ngoài#2":[0,102.95,202.07,90],"Thanh 1: lớp giữa#1":[0,130.45,215.07,90],"Má dẫn 1#1":[0,371.87,233.67,90],"Má dẫn 1#2":[0,311.37,233.67,90],"Hình 1: Cây thông#1":[0,37.6,217.69,90],"Cam 2#1":[0,196.07,142.45,0],"Cam 2#2":[0,24.45,23.07,90],"Thanh 2: lớp ngoài#1":[0,231.95,243.07,90],"Thanh 2: lớp ngoài#2":[0,83.45,241.07,90],"Thanh 2: lớp giữa#1":[0,121.95,228.07,90],"Má dẫn 2#1":[0,250.87,10.67,90],"Má dẫn 2#2":[0,432.37,233.67,90],"Hình 2: Cây thông#1":[0,250.25,59.1,0],"Trục vuông#1":[0,372.57,248.07,0],"Trục vuông#2":[0,593.08,124.08,90],"Ổ trục: lõi#1":[0,229.32,29.32,0],"Ổ trục: lõi#2":[0,228.82,94.32,0],"Ổ trục: vành chặn#1":[0,12.32,101.82,0],"Ổ trục: vành chặn#2":[0,35.82,102.82,0],"Tay quay#1":[0,157.82,244.32,90],"Tay cầm#1":[0,273.57,36.58,90],"Tay cầm#2":[0,592.58,16.57,90],"Hộp: đáy#1":[0,520.58,87.08,90],"Hộp: nắp#1":[0,87.08,157.07,0],"Hộp: mặt trước#1":[0,307.07,164.57,0],"Hộp: mặt sau#1":[0,134.07,59.58,0],"Hộp: vách trái#1":[0,529.58,212.07,90],"Hộp: vách phải#1":[0,432.07,164.57,0],"Kệ dẫn#1":[0,573.58,87.08,90],"Đế#1":[0,381.57,53.08,0]}}
+}

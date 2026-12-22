@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "automata-studio", "runtimeExecutable": "node", "runtimeArgs": ["D:/CODE/STEM/Automata_Studio/studio.js", "serve"], "port": 8770 }
+  ]
+}

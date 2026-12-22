@@ -1,0 +1,24 @@
+{
+ "version": 1,
+ "name": "Tay quay – con lắc",
+ "joints": [
+  {"id":"jwt6kcr3cm","name":"A","x":0,"y":0,"ground":true,"slider":null,"trace":false,"cam":null,"body":false,"hw":"M4","hole":null,"env":null,"opt":false,"optR":15},
+  {"id":"jwt6kq6ogf","name":"B","x":80,"y":0,"ground":true,"slider":null,"trace":false,"cam":null,"body":false,"hw":"M4","hole":null,"env":null,"opt":false,"optR":15},
+  {"id":"jwt6k0vwom","name":"C","x":12.5,"y":21.651,"ground":false,"slider":null,"trace":false,"cam":null,"body":false,"hw":"M4","hole":null,"env":null,"opt":false,"optR":15},
+  {"id":"jwt6kjt29c","name":"D","x":48.184,"y":-38.571,"ground":false,"slider":null,"trace":false,"cam":null,"body":false,"hw":"M4","hole":null,"env":null,"opt":false,"optR":15},
+  {"id":"jwt6ku6ber","name":"E","x":42.342,"y":19.54,"ground":false,"slider":null,"trace":true,"cam":null,"body":false,"hw":"none","hole":null,"env":null,"opt":false,"optR":15}
+ ],
+ "links": [
+  {"id":"lwt6k0fk67","name":"Tay quay","joints":["jwt6kcr3cm","jwt6k0vwom"],"color":null,"width":12,"layer":0,"locked":false,"shape":null,"gear":null,"cam":null},
+  {"id":"lwt6kotw8p","name":"Thanh truyền","joints":["jwt6k0vwom","jwt6kjt29c","jwt6ku6ber"],"color":null,"width":12,"layer":0,"locked":false,"shape":null,"gear":null,"cam":null},
+  {"id":"lwt6kk91l3","name":"Con lắc","joints":["jwt6kq6ogf","jwt6kjt29c"],"color":null,"width":12,"layer":0,"locked":false,"shape":null,"gear":null,"cam":null}
+ ],
+ "arts": [],
+ "driver": {"link":"lwt6k0fk67","pivot":"jwt6kcr3cm"},
+ "gearPairs": [],
+ "settings": {"grid":5,"snap":true,"rpm":6,"dir":1,"steps":360,"wall":3,"fitFree":0.3,"fitPress":-0.1,"sheet":3,"module":2,"gearBL":0.1,"bed":[600,900],"colors":"santa","exportArt":true,"showDims":true,"showTraces":true,"showMu":true,"showEnv":false,"showRange":true,"outLink":"lwt6kk91l3","muJoint":"jwt6kjt29c","speedJoint":"jwt6ku6ber"},
+ "array": null,
+ "parts": [],
+ "rig": null,
+ "ref": null
+}

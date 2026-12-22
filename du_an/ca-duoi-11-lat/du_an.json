@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "name": "Cá đuối 11 lát",
+ "joints": [
+  {"id":"jtf3ub82tw","name":"A","x":0,"y":-149,"ground":true,"slider":null,"trace":false,"cam":null,"body":false,"hw":"M5","hole":null,"env":null,"opt":false,"optR":15},
+  {"id":"jtf3ut6ydo","name":"C1","x":5,"y":-149,"ground":false,"slider":null,"trace":false,"cam":null,"body":false,"hw":"ecc","hole":null,"env":null,"opt":false,"optR":15},
+  {"id":"jtf3udkv45","name":"C2","x":8.936,"y":-140.188,"ground":false,"slider":null,"trace":false,"cam":null,"body":false,"hw":"ecc","hole":null,"env":null,"opt":false,"optR":15},
+  {"id":"jtf3uplocu","name":"S1","x":0,"y":-30,"ground":false,"slider":{"angle":90},"trace":false,"cam":null,"body":false,"hw":"rod3","hole":null,"env":null,"opt":false,"optR":15},
+  {"id":"jtf3u7y77x","name":"S2","x":0,"y":-63.6,"ground":false,"slider":{"angle":90},"trace":false,"cam":null,"body":false,"hw":"rod3","hole":null,"env":null,"opt":false,"optR":15},
+  {"id":"jtf3ul3nvn","name":"VaiP","x":38,"y":0,"ground":true,"slider":null,"trace":false,"cam":null,"body":false,"hw":"rod3","hole":null,"env":null,"opt":false,"optR":15},
+  {"id":"jtf3u7fpl8","name":"QP","x":47.8,"y":-6.2,"ground":false,"slider":null,"trace":false,"cam":null,"body":false,"hw":"rod3","hole":null,"env":null,"opt":false,"optR":15},
+  {"id":"jtf3utenrk","name":"KhuỷuP","x":62,"y":0,"ground":false,"slider":null,"trace":false,"cam":null,"body":false,"hw":"rod3","hole":null,"env":null,"opt":false,"optR":15},
+  {"id":"jtf3ue72gq","name":"FP","x":73.7,"y":-5,"ground":false,"slider":null,"trace":false,"cam":null,"body":false,"hw":"rod3","hole":null,"env":null,"opt":false,"optR":15},
+  {"id":"jtf3unarr2","name":"MútP","x":193.193,"y":72.721,"ground":false,"slider":null,"trace":true,"cam":null,"body":true,"hw":"none","hole":null,"env":null,"opt":false,"optR":15},
+  {"id":"jtf3u0tteq","name":"VaiT","x":-38,"y":0,"ground":true,"slider":null,"trace":false,"cam":null,"body":false,"hw":"rod3","hole":null,"env":null,"opt":false,"optR":15},
+  {"id":"jtf3ucw4kf","name":"QT","x":-47.8,"y":-6.2,"ground":false,"slider":null,"trace":false,"cam":null,"body":false,"hw":"rod3","hole":null,"env":null,"opt":false,"optR":15},
+  {"id":"jtf3uixskk","name":"KhuỷuT","x":-62,"y":0,"ground":false,"slider":null,"trace":false,"cam":null,"body":false,"hw":"rod3","hole":null,"env":null,"opt":false,"optR":15},
+  {"id":"jtf3uynmn4","name":"FT","x":-73.7,"y":-5,"ground":false,"slider":null,"trace":false,"cam":null,"body":false,"hw":"rod3","hole":null,"env":null,"opt":false,"optR":15},
+  {"id":"jtf3uol7wq","name":"MútT","x":-193.193,"y":72.721,"ground":false,"slider":null,"trace":true,"cam":null,"body":true,"hw":"none","hole":null,"env":null,"opt":false,"optR":15}
+ ],
+ "links": [
+  {"id":"ltf3ugz3da","name":"Trục + đĩa","joints":["jtf3ub82tw","jtf3ut6ydo","jtf3udkv45"],"color":null,"width":12,"layer":0,"locked":false,"shape":null,"gear":null,"cam":null},
+  {"id":"ltf3ug755b","name":"Thanh đẩy trong","joints":["jtf3ut6ydo","jtf3uplocu"],"color":null,"width":9.6,"layer":0,"locked":false,"shape":null,"gear":null,"cam":null},
+  {"id":"ltf3us2ooi","name":"Thanh đẩy ngoài","joints":["jtf3udkv45","jtf3u7y77x"],"color":null,"width":9.6,"layer":0,"locked":false,"shape":null,"gear":null,"cam":null},
+  {"id":"ltf3ubhklp","name":"Cánh trong P","joints":["jtf3ul3nvn","jtf3u7fpl8","jtf3utenrk"],"color":null,"width":9.6,"layer":0,"locked":false,"shape":null,"gear":null,"cam":null},
+  {"id":"ltf3u10u8y","name":"Nối trong P","joints":["jtf3uplocu","jtf3u7fpl8"],"color":null,"width":9.6,"layer":0,"locked":false,"shape":null,"gear":null,"cam":null},
+  {"id":"ltf3uprvav","name":"Cánh ngoài P","joints":["jtf3utenrk","jtf3ue72gq","jtf3unarr2"],"color":null,"width":9.6,"layer":0,"locked":false,"shape":null,"gear":null,"cam":null},
+  {"id":"ltf3u89it7","name":"Nối ngoài P","joints":["jtf3u7y77x","jtf3ue72gq"],"color":null,"width":9.6,"layer":0,"locked":false,"shape":null,"gear":null,"cam":null},
+  {"id":"ltf3uxa7rq","name":"Cánh trong T","joints":["jtf3u0tteq","jtf3ucw4kf","jtf3uixskk"],"color":null,"width":9.6,"layer":0,"locked":false,"shape":null,"gear":null,"cam":null},
+  {"id":"ltf3u647ea","name":"Nối trong T","joints":["jtf3uplocu","jtf3ucw4kf"],"color":null,"width":9.6,"layer":0,"locked":false,"shape":null,"gear":null,"cam":null},
+  {"id":"ltf3u8d9gk","name":"Cánh ngoài T","joints":["jtf3uixskk","jtf3uynmn4","jtf3uol7wq"],"color":null,"width":9.6,"layer":0,"locked":false,"shape":null,"gear":null,"cam":null},
+  {"id":"ltf3uxc9po","name":"Nối ngoài T","joints":["jtf3u7y77x","jtf3uynmn4"],"color":null,"width":9.6,"layer":0,"locked":false,"shape":null,"gear":null,"cam":null}
+ ],
+ "arts": [],
+ "driver": {"link":"ltf3ugz3da","pivot":"jtf3ub82tw"},
+ "gearPairs": [],
+ "settings": {"grid":1,"snap":true,"rpm":14,"dir":-1,"steps":360,"wall":3,"fitFree":0.3,"fitPress":-0.1,"sheet":3,"module":2,"gearBL":0.1,"bed":[600,900],"colors":"santa","exportArt":true,"showDims":false,"showTraces":true,"showMu":true,"showEnv":false,"showRange":true,"outLink":"ltf3uprvav","muJoint":"jtf3ue72gq","speedJoint":"jtf3unarr2"},
+ "array": {"n":11,"dz":0,"phase":14,"profile":"manta","skin":["jtf3uol7wq","jtf3uixskk","jtf3u0tteq","jtf3ul3nvn","jtf3utenrk","jtf3unarr2"],"skinMode":"solid","decor":"manta"},
+ "parts": [
+  {"id":"ptf3ulbagf","type":"khoa","p":{}},
+  {"id":"ptf3uxtxz7","type":"khung","p":{}},
+  {"id":"ptf3utv1zk","type":"bac","p":{}},
+  {"id":"ptf3ujcb0y","type":"de","p":{}},
+  {"id":"ptf3u49non","type":"motor","p":{"loai":"ga25"}}
+ ],
+ "rig": null,
+ "ref": null
+}

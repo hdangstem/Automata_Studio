@@ -1,0 +1,31 @@
+{
+ "version": 1,
+ "name": "Cá đuối trục khuỷu",
+ "joints": [],
+ "links": [],
+ "arts": [],
+ "driver": null,
+ "gearPairs": [],
+ "settings": {"grid":5,"snap":true,"rpm":20,"dir":1,"steps":360,"wall":3,"fitFree":0.3,"fitPress":-0.1,"sheet":3,"module":2,"gearBL":0.1,"bed":[600,900],"colors":"santa","exportArt":true,"showDims":true,"showTraces":true,"showMu":true,"showEnv":false,"showRange":true,"outLink":null,"muJoint":null,"speedJoint":null},
+ "array": null,
+ "parts": [
+  {"id":"pv9hgosrne","type":"de","p":{"le":16,"day":6}}
+ ],
+ "rig": {
+  "hs": 34,
+  "d": 5,
+  "web": 4,
+  "body": {"r":9,"ph":0,"L":185,"gy":100,"gz":0,"w":36,"d":4},
+  "chain": [
+   {"len":42,"hook":30,"x":38,"r":4,"ph":329,"rest":4.7},
+   {"len":46,"hook":30,"x":60,"r":8,"ph":176,"rest":1.3,"hz":-6},
+   {"len":56,"hook":30,"x":82,"r":24,"ph":143,"rest":-1.5,"hz":-24}
+  ],
+  "wire": 1.5,
+  "shape": "manta",
+  "box": {"w":104,"d":78,"h":44},
+  "gear": {"m":1.5,"z1":12,"z2":48},
+  "motor": "n20"
+ },
+ "ref": null
+}
