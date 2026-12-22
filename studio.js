@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path'), http = require('http'), crypto = require('crypto');
 const ROOT = __dirname, DA = path.join(ROOT, 'du_an'), PORT = +process.env.STUDIO_PORT || 8770;
 global.window = global;
-for (const f of ['model', 'solid', 'solver', 'render', 'layers', 'view3d', 'shaft', 'parts', 'rig', 'cambox', 'templates', 'io', 'nest', 'optimize', 'clash']) require('vm').runInThisContext(fs.readFileSync(path.join(ROOT, 'js', f + '.js'), 'utf8'), { filename: f + '.js' });
+for (const f of ['model', 'solid', 'solver', 'render', 'layers', 'view3d', 'shaft', 'parts', 'rig', 'cambox', 'templates', 'io', 'nest', 'optimize', 'clash', 'scale']) require('vm').runInThisContext(fs.readFileSync(path.join(ROOT, 'js', f + '.js'), 'utf8'), { filename: f + '.js' });
 const AS = global.AS || global.window.AS, F = (v, d = 1) => +(+v).toFixed(d);
 
 // số đo máy cắt dùng chung: giá trị ban đầu cho dự án mới
@@ -140,6 +140,7 @@ const HELP = `node studio.js <lệnh>
   them <dự án> <bộ phận> [khoá=giá trị ...]     bo <dự án> <bộ phận>
   cham <dự án> [bước=15]        soi va chạm trên hình thật từng miếng (chậm hơn kt; chạy trước khi xuất để cắt)
   xep <dự án> [giay=10]         xếp lại toàn bộ miếng lên ván cho tiết kiệm nhất (theo hình thật)
+  co <dự án> 70% [van=2]        đổi cỡ mà cơ cấu vẫn chạy (ngang=250: theo bề ngang mm; min: cỡ nhỏ nhất còn chạy được, chỉ xem). Không chạy được thì không ghi
   bp [bộ phận]                  thư viện bộ phận và tham số
   ecc <dự án>                   đổi chốt khuỷu sang đĩa lệch tâm (khi trục motor bị quét qua)
   xuat <dự án>                  SVG cắt laser + STL + bảng vật tư vào du_an/<dự án>/xuat
@@ -160,6 +161,8 @@ async function main([c, s, ...r]) {
   if (c === 'bo') { m.parts = m.parts.filter(p => p.type !== r[0]); return after(); }
   if (c === 'cham') { const L = AS.clash(state(m), +(r.find(x => /^b.*=\d+$/.test(x)) || '=15').split('=')[1]); const out = [...L.map(h => `⚠ ${h.depth.toFixed(1)} mm  ${h.pair}  (ở ${h.angles.length} góc, từ ${h.angles[0]}°)`), ...L.miss.map(x => '⚠ Lỗ không có trục xuyên qua: ' + x)]; return say(out.length ? out.join('\n') : '✓ không miếng nào cắn nhau, lỗ nào cũng có trục'); }
   if (c === 'xep') { const st = state(m), P = AS.cutParts(st).parts, L = AS.autoNest(m, P, 1000 * (+(r.find(x => /^g.*=\d+$/.test(x)) || '=10').split('=')[1])); AS.saveLayout(m, P, L); save(s, m); return say(nestLine(m, P, L)); }
+  if (c === 'co') { const o = kv(r.filter(x => x.includes('='))), a = r.find(x => !x.includes('=')), z = v => v.map(x => F(x, 0)).join('×') + ' mm'; let e; if (a === 'min') { const N = AS.minScale(m, o.van); while (!N.step()); if (!N.r) return say('không co nhỏ hơn được'); e = N.r; } else { const k = o.ngang ? o.ngang / AS.modelSize(AS.evalModel(JSON.parse(JSON.stringify(m))))[0] : parseFloat(a) / 100; if (!(k > 0)) throw new Error('Ghi tỉ lệ, vd: co ' + s + ' 70%'); e = AS.scaleModel(m, k, o.van); }
+    say(`${F(e.k * 100, 1)}%: ${z(e.size0)} → ${z(e.size)}\n` + e.notes.map(x => '- ' + x).join('\n')); if (!e.ok) return say('⚠ KHÔNG chạy được, chưa ghi:\n' + e.issues.map(i => '- ' + i.text).join('\n')); if (a === 'min') return say('✓ chạy được (chỉ xem, chưa ghi)'); save(s, e.m); return say('✓ đã đổi cỡ. Chỗ xếp miếng đã xoá: chạy lại "xep".'); }
   if (c === 'ecc') { say(`đã đổi ${AS.useEcc(m)} chốt`); return after(); }
   if (c === 'nhanban') { m.name = r[0] || m.name + ' (bản sao)'; const n = uniq(slugify(m.name)); write(file(n), fmt(m)); const im = path.join(dir(s), 'anh.json'); if (fs.existsSync(im)) fs.copyFileSync(im, path.join(dir(n), 'anh.json')); return say('đã tạo ' + n); }
   if (c === 'xuat') { const e = exportAll(s, m); return say(e.out.join('\n') + '\n→ ' + path.relative(process.cwd(), e.d) + '\n' + report(e.st)); }

@@ -36,6 +36,10 @@ Nút **Xuất → Xếp miếng và xuất SVG**.
 - Chọn **Chiều thớ ván** thì các nan trục luôn nằm dọc thớ.
 - Chỗ xếp lưu trong dự án. Thêm miếng mới thì chỉ miếng đó được tìm chỗ.
 
+## Đổi cỡ mô hình
+Menu ☰ → **Đổi cỡ mô hình**: nhập tỉ lệ, bề ngang mong muốn, hoặc bấm **Tìm cỡ nhỏ nhất còn chạy được**.
+Góc chuyển động giữ nguyên, còn ván, chốt, motor không co theo. Vì vậy app tính lại trục khuỷu, bánh răng, hộp và đổi bu lông nhỏ hơn khi cần, rồi quay thử cả vòng. Cỡ nào còn va chạm hoặc gỗ quanh lỗ quá mỏng thì không cho áp dụng.
+
 ## Thước đo
 Nút thước ở góc trái dưới (phím `D`), dùng trong cả 2D và 3D. Bấm cạnh: chiều dài. Lỗ hoặc cung: Ø, bán kính. Mặt: dài × rộng, diện tích. Bấm thêm vật thứ hai: khoảng cách hoặc góc giữa hai vật (lỗ tính từ tâm).
 
@@ -102,6 +106,7 @@ Bật/tắt ở nút con mắt → "Tầm quay".
 - `js/solver.js`: bộ giải tổng quát (mỗi khâu là vật rắn, Levenberg–Marquardt, đi liên tục để không nhảy nhánh) và phân tích
 - `js/render.js`: canvas 2D
 - `js/solid.js`: khối đặc, STL · `js/layers.js`: xếp lớp + va chạm · `js/parts.js`: thư viện bộ phận · `js/rig.js`: cơ cấu không gian trục khuỷu · `js/cambox.js`: hộp cam
+- `js/scale.js`: đổi cỡ · `js/scaleui.js`: hộp thoại đổi cỡ
 - `js/nest.js`: xếp miếng · `js/nestui.js`: màn hình xếp · `js/measure.js`: thước · `js/shaft.js`: trục nan, O-ring, lỗ motor
 - `js/live.js` + `studio.js`: đồng bộ trực tiếp, máy chủ, lệnh
 - `js/view3d.js`: WebGL, tự xếp lớp, dãy lát, da, tấm dẫn trượt

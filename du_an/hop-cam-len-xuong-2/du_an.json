@@ -1,0 +1,20 @@
+{
+ "version": 1,
+ "name": "Hộp cam lên xuống",
+ "joints": [],
+ "links": [],
+ "arts": [],
+ "driver": null,
+ "gearPairs": [],
+ "settings": {"grid":5,"snap":true,"rpm":15,"dir":1,"steps":360,"wall":3,"fitFree":0.3,"fitPress":-0.1,"sheet":3,"module":2,"gearBL":0.1,"bed":[600,900],"colors":"santa","exportArt":true,"kerf":0.15,"gap":2,"edge":2,"grain":"","make":"laser","showDims":true,"showTraces":true,"showMu":true,"showEnv":false,"showRange":true,"outLink":null,"muJoint":null,"speedJoint":null},
+ "array": null,
+ "parts": [],
+ "rig": {
+  "kind": "cam",
+  "drive": "tay",
+  "box": {"w":170,"d":0,"h":0},
+  "items": [{"id":"c3z8hd641a","x":-42,"h":18,"preset":"ecc","phase":0,"rb":12,"post":34,"fig":"ca","size":62},{"id":"c3z8hut5i0","x":42,"h":18,"preset":"ecc","phase":180,"rb":12,"post":34,"fig":"thong","size":74}]
+ },
+ "nest": null,
+ "ref": null
+}

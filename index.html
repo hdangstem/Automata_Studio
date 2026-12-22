@@ -29,6 +29,7 @@
     <button id="bSave" data-i="save">Tải file dự án về<kbd>Ctrl S</kbd></button>
     <button id="bImportMG" data-i="import">Nhập file MotionGen…</button>
     <hr>
+    <button id="bScale" data-i="scale">Đổi cỡ mô hình…</button>
     <button id="bSettings" data-i="gearset">Cài đặt vật liệu, máy cắt…</button>
     <button id="bHelp" data-i="help">Hướng dẫn và phím tắt<kbd>?</kbd></button>
   </div>
@@ -93,6 +94,15 @@
 <div id="dlgTpl" class="modal" hidden><div class="card wide"><header><h2>Bắt đầu từ mẫu</h2><button class="ic" data-close title="Đóng" data-i="x"></button></header><div id="tplGrid"></div></div></div>
 <div id="dlgPrj" class="modal" hidden><div class="card"><header><h2>Dự án của tôi</h2><button class="ic" data-close title="Đóng" data-i="x"></button></header><div id="prjList"></div></div></div>
 <div id="dlgSet" class="modal" hidden><div class="card"><header><h2>Cài đặt</h2><button class="ic" data-close title="Đóng" data-i="x"></button></header><div id="pane-set"></div></div></div>
+<div id="dlgScale" class="modal" hidden><div class="card"><header><h2>Đổi cỡ mô hình</h2><button class="ic" data-close title="Đóng" data-i="x"></button></header>
+  <div class="metrics"><div>Cỡ đang có (ngang × cao × sâu)</div><div id="scOld"></div><div>Cỡ mới</div><div id="scNew" role="status"></div></div>
+  <div class="row"><label for="scK">Tỉ lệ</label><input id="scK" type="number" min="10" max="400" step="5"> % <span class="btns" style="margin:0"><button data-k="80">80%</button><button data-k="70">70%</button><button data-k="50">50%</button></span></div>
+  <div class="row"><label for="scW">Hoặc bề ngang</label><input id="scW" type="number" min="5"> mm</div>
+  <div class="row"><label for="scT">Ván dày</label><input id="scT" type="number" min="1" step=".1"> mm <span class="small muted">ván mỏng hơn thì co nhỏ được hơn</span></div>
+  <div class="btns"><button id="scMin">Tìm cỡ nhỏ nhất còn chạy được</button></div>
+  <div id="scState" class="ok"></div><div id="scBad"></div><div id="scNote"></div>
+  <div class="btns"><button id="scGo" class="primary">Đổi cỡ</button><button data-close>Huỷ</button></div>
+</div></div>
 <div id="dlgNest" class="modal" hidden><div class="card full"><header><h2>Xếp miếng trước khi xuất</h2><button class="ic" data-close title="Đóng" data-i="x"></button></header>
   <div class="nest"><div class="nestv"><canvas id="nestCv" tabindex="0" aria-label="Các tấm ván và miếng cắt"></canvas><button class="ic" id="nFit" title="Vừa màn hình" data-i="fit"></button></div>
   <div class="nestp">
@@ -148,11 +158,14 @@
 <script src="js/io.js"></script>
 <script src="js/nest.js"></script>
 <script src="js/optimize.js"></script>
+<script src="js/clash.js"></script>
+<script src="js/scale.js"></script>
 <script src="js/measure.js"></script>
 <script src="js/panels.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/live.js"></script>
 <script src="js/app.js"></script>
 <script src="js/nestui.js"></script>
+<script src="js/scaleui.js"></script>
 </body>
 </html>

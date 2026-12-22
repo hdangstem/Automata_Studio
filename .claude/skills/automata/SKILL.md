@@ -13,6 +13,7 @@ Mọi thứ đi qua một lệnh. Chạy ở gốc repo:
     node studio.js sua <da> C.x+=2 motor.loai=n20 array.n=9    # nhiều sửa trong một lệnh; tự in kết quả kiểm tra
     node studio.js them <da> khung    /  bp (danh sách bộ phận + tham số)
     node studio.js anh <da> khung=6   # chụp từ app → đọc anh.png MỘT lần sau khi đã xong, không chụp sau mỗi sửa
+    node studio.js co <da> 70%        # đổi cỡ (ngang=250 | min để xem cỡ nhỏ nhất). ĐỪNG tự nhân số bằng tay: ván, chốt, motor không co theo
     node studio.js xep <da> giay=10   # xếp miếng tiết kiệm gỗ (người dùng có thể đã tự xếp: hỏi trước khi xếp lại)
     node studio.js xuat <da>          # SVG + STL + vật tư vào du_an/<da>/xuat
 
@@ -37,5 +38,7 @@ App đang mở (`serve`, cổng 8770; preview tên "automata-studio") tự cập
    - Bộ phận là nan chịu lực thì khai `shaft: true` hoặc `grain: true` để xếp đúng thớ.
 5. Art người dùng vẽ giữ nguyên, chỉ báo xung đột. Đơn vị mm, y hướng lên, góc dương ngược kim đồng hồ.
 6. Ghi quyết định riêng của dự án (motor đã mua, độ hở đã đo…) vào `du_an/<da>/ghi_chu.md`, vài dòng; đọc file này trước khi làm tiếp.
+
+Kích thước tuyệt đối mới thêm trong `js/rig.js` (hình vỏ, vây…) phải nhân `R.k` để đổi cỡ được.
 
 Sửa code trong `js/` xong: `node --check`, `node studio.js kt` trên vài dự án, rồi gửi `{"tai":1}` tới `POST /api/lenh` để app tải lại.
